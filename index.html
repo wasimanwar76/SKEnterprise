@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.K. Enterprises — GST Registration Verification</title>
+<meta name="description" content="Official verification of GST registration for S.K. Enterprises, Proprietor Ravi Kant Shukla, Kanpur Dehat, Uttar Pradesh.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#FAF6EC;
+    --paper-deep:#F1EAD8;
+    --ink:#241F18;
+    --navy:#1B2A4A;
+    --navy-deep:#101B33;
+    --brass:#B8892B;
+    --brass-light:#D6AE5C;
+    --maroon:#7A2E2E;
+    --seal-green:#3F6B4F;
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(27,42,74,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .font-display{ font-family: 'Fraunces', serif; }
+  .font-mono{ font-family: 'JetBrains Mono', monospace; }
+
+  .letterhead-rule{
+    background-image: repeating-linear-gradient(90deg, var(--brass) 0, var(--brass) 6px, transparent 6px, transparent 12px);
+    height: 2px;
+  }
+
+  .certificate{
+    position: relative;
+    background: linear-gradient(180deg, #FFFDF7 0%, #FBF6E9 100%);
+    border: 1px solid rgba(27,42,74,0.15);
+  }
+  .certificate::before{
+    content:"";
+    position:absolute; inset:10px;
+    border: 1px solid rgba(184,137,43,0.5);
+    pointer-events:none;
+  }
+
+  .field-row{ border-bottom: 1px dashed rgba(36,31,24,0.18); }
+  .field-row:last-child{ border-bottom: none; }
+
+  /* Stamp animation */
+  .stamp{
+    transform: scale(2.4) rotate(-18deg);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(.2,1.6,.4,1), opacity 0.4s ease;
+  }
+  .stamp.stamped{
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .brass-underline{
+    position:relative;
+  }
+  .brass-underline::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-8px;
+    height:3px; width:56px;
+    background: var(--brass);
+  }
+
+  .product-card{
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .product-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -20px rgba(27,42,74,0.35);
+    border-color: var(--brass);
+  }
+
+  .copy-btn:active{ transform: scale(0.96); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  .mobile-menu{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .mobile-menu.open{
+    max-height: 400px;
+  }
+
+  ::selection{ background: var(--brass-light); color: var(--navy-deep); }
+
+  .toast{
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .toast.show{
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Header / Letterhead -->
+<header class="sticky top-0 z-40 bg-[var(--paper)]/90 backdrop-blur border-b border-[rgba(27,42,74,0.12)]">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="flex items-center justify-between py-4">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border-2 border-[var(--navy)] flex items-center justify-center font-display font-semibold text-[var(--navy)] text-sm">SK</div>
+        <div class="leading-tight">
+          <p class="font-display font-semibold text-[var(--navy)] text-base sm:text-lg tracking-tight">S.K. ENTERPRISES</p>
+          <p class="font-mono text-[10px] sm:text-xs text-[var(--maroon)] tracking-widest uppercase">GST Verified Business</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-[var(--navy)]">
+        <a href="#certificate" class="hover:text-[var(--brass)] transition-colors">Registration</a>
+        <a href="#trade" class="hover:text-[var(--brass)] transition-colors">Trade Lines</a>
+        <a href="#location" class="hover:text-[var(--brass)] transition-colors">Location</a>
+        <a href="#verify" class="hover:text-[var(--brass)] transition-colors">Verify</a>
+      </nav>
+      <button id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5">
+        <span class="block w-6 h-[2px] bg-[var(--navy)] transition-transform" id="barTop"></span>
+        <span class="block w-6 h-[2px] bg-[var(--navy)] transition-opacity" id="barMid"></span>
+        <span class="block w-6 h-[2px] bg-[var(--navy)] transition-transform" id="barBot"></span>
+      </button>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu md:hidden font-mono text-xs uppercase tracking-widest text-[var(--navy)]">
+      <div class="flex flex-col gap-4 pb-5 pt-1">
+        <a href="#certificate" class="menu-link">Registration</a>
+        <a href="#trade" class="menu-link">Trade Lines</a>
+        <a href="#location" class="menu-link">Location</a>
+        <a href="#verify" class="menu-link">Verify</a>
+      </div>
+    </nav>
+  </div>
+  <div class="letterhead-rule"></div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-10 sm:pb-14">
+    <p class="reveal font-mono text-xs uppercase tracking-[0.25em] text-[var(--maroon)] mb-4">Goods &amp; Services Tax · Public Verification Record</p>
+    <h1 class="reveal font-display font-semibold text-[var(--navy)] text-4xl sm:text-6xl leading-[1.05] tracking-tight max-w-3xl">
+      A registered proprietorship, trading in good standing.
+    </h1>
+    <p class="reveal font-serif text-base sm:text-lg text-[var(--ink)]/80 mt-6 max-w-xl leading-relaxed">
+      S.K. Enterprises is a duly registered proprietorship, entered on the GST record under legal name Ravi Kant Shukla, and operating out of Village Paraukh, Kanpur Dehat, Uttar Pradesh.
+    </p>
+    <div class="reveal flex flex-wrap gap-3 mt-8">
+      <a href="#certificate" class="inline-flex items-center gap-2 bg-[var(--navy)] text-[var(--paper)] font-mono text-xs uppercase tracking-widest px-6 py-3.5 hover:bg-[var(--navy-deep)] transition-colors">
+        View Registration Details
+      </a>
+      <a href="#trade" class="inline-flex items-center gap-2 border border-[var(--navy)] text-[var(--navy)] font-mono text-xs uppercase tracking-widest px-6 py-3.5 hover:bg-[var(--navy)] hover:text-[var(--paper)] transition-colors">
+        Trade Lines
+      </a>
+    </div>
+  </section>
+
+  <!-- Certificate -->
+  <section id="certificate" class="max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+    <div class="reveal relative certificate rounded-sm px-6 sm:px-14 py-10 sm:py-14">
+
+      <div class="relative flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 mb-8">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--maroon)] mb-2">Certificate of Registration</p>
+          <h2 class="font-display font-semibold text-[var(--navy)] text-2xl sm:text-3xl brass-underline inline-block pb-2">Business Particulars</h2>
+        </div>
+        <!-- Stamp -->
+        <div class="stamp shrink-0 self-start sm:self-auto mx-auto sm:mx-0" id="stampEl">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-[3px] border-[var(--seal-green)] flex items-center justify-center relative" style="color: var(--seal-green);">
+            <div class="absolute inset-1 rounded-full border border-[var(--seal-green)]"></div>
+            <div class="text-center leading-none">
+              <p class="font-mono text-[9px] tracking-[0.2em] uppercase">GST</p>
+              <p class="font-display font-bold text-sm my-0.5">VERIFIED</p>
+              <p class="font-mono text-[8px] tracking-[0.15em]">ACTIVE STATUS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl class="divide-y divide-transparent">
+        <div class="field-row grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4">
+          <dt class="font-mono text-xs uppercase tracking-widest text-[var(--ink)]/60">Legal Name</dt>
+          <dd class="font-display text-lg sm:text-xl font-medium text-[var(--navy)]">RAVI KANT SHUKLA</dd>
+        </div>
+        <div class="field-row grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4">
+          <dt class="font-mono text-xs uppercase tracking-widest text-[var(--ink)]/60">Trade Name</dt>
+          <dd class="font-display text-lg sm:text-xl font-medium text-[var(--navy)]">S.K. ENTERPRISES</dd>
+        </div>
+        <div class="field-row grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4">
+          <dt class="font-mono text-xs uppercase tracking-widest text-[var(--ink)]/60">Constitution of Business</dt>
+          <dd class="text-base sm:text-lg text-[var(--ink)]">Proprietorship</dd>
+        </div>
+        <div class="field-row grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4">
+          <dt class="font-mono text-xs uppercase tracking-widest text-[var(--ink)]/60">Principal Place of Business</dt>
+          <dd class="text-base sm:text-lg text-[var(--ink)] leading-relaxed">
+            VILL-PARAUKH, 148, POST-PROKHA DERAPUR,<br>
+            Kanpur Dehat, Uttar Pradesh, 209310
+          </dd>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-1 sm:gap-6 py-4 items-center">
+          <dt class="font-mono text-xs uppercase tracking-widest text-[var(--ink)]/60">Registration Number (GSTIN)</dt>
+          <dd class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-base sm:text-lg tracking-wider text-[var(--maroon)] font-medium" id="gstin">09ENRPS2173E2ZG</span>
+            <button id="copyBtn" class="copy-btn font-mono text-[10px] uppercase tracking-widest border border-[var(--navy)]/40 px-3 py-1.5 text-[var(--navy)] hover:bg-[var(--navy)] hover:text-[var(--paper)] transition-colors">
+              Copy
+            </button>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="mt-10 pt-6 border-t border-[rgba(36,31,24,0.15)] font-mono text-[11px] text-[var(--ink)]/50 leading-relaxed">
+        This record reproduces publicly available GST registration particulars for informational purposes. For the authoritative and current status, always cross-check on the official GST portal.
+      </p>
+    </div>
+  </section>
+
+  <!-- Trade Lines / Products -->
+  <section id="trade" class="max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+    <p class="reveal font-mono text-xs uppercase tracking-[0.25em] text-[var(--maroon)] mb-3">What the enterprise trades in</p>
+    <h2 class="reveal font-display font-semibold text-[var(--navy)] text-3xl sm:text-4xl brass-underline inline-block pb-2 mb-10 sm:mb-12">Trade Lines &amp; Supply</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">Agri Inputs</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Seeds &amp; Fertilizers</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">Certified crop seeds, DAP and urea fertilizers, and micronutrient blends suited to the wheat–paddy cropping belt of Kanpur Dehat.</p>
+      </article>
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">Agri Inputs</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Crop Protection</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">Pesticides, herbicides, and fungicides sourced from licensed distributors, stocked for the sowing and harvest seasons.</p>
+      </article>
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">Irrigation</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Pipes &amp; Pumping Sets</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">HDPE and PVC pipes, submersible pump sets, and fittings for tube-well and field irrigation.</p>
+      </article>
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">Hardware</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Hardware &amp; Tools</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">Hand tools, farm implements, cement, and general construction hardware for household and field use.</p>
+      </article>
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">General Trade</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Grocery &amp; FMCG</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">Staple groceries, packaged foods, and daily-use consumer goods supplied to the local village market.</p>
+      </article>
+
+      <article class="reveal product-card border border-[rgba(27,42,74,0.15)] bg-white/60 p-6 rounded-sm">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[var(--brass)] mb-3">Feed &amp; Livestock</p>
+        <h3 class="font-display font-semibold text-lg text-[var(--navy)] mb-2">Cattle Feed &amp; Fodder</h3>
+        <p class="text-sm text-[var(--ink)]/75 leading-relaxed">Balanced cattle feed, mineral mixtures, and fodder supplies for the region's dairy and farming households.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="location" class="max-w-5xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-start bg-[var(--navy)] text-[var(--paper)] p-7 sm:p-12 rounded-sm">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.25em] text-[var(--brass-light)] mb-3">Principal place of business</p>
+        <h2 class="font-display font-semibold text-2xl sm:text-3xl mb-5">Village Paraukh, Kanpur Dehat</h2>
+        <p class="font-serif text-[var(--paper)]/85 leading-relaxed mb-6">
+          The registered premises sit near Prokha Derapur post office, within the Kanpur Dehat district of Uttar Pradesh — a rural trading hub serving surrounding farming villages.
+        </p>
+        <ul class="font-mono text-sm space-y-2 text-[var(--paper)]/90">
+          <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-[var(--paper)]/60">Village</span><span>Paraukh, 148</span></li>
+          <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-[var(--paper)]/60">Post Office</span><span>Prokha Derapur</span></li>
+          <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-[var(--paper)]/60">District</span><span>Kanpur Dehat</span></li>
+          <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-[var(--paper)]/60">State</span><span>Uttar Pradesh</span></li>
+          <li class="flex justify-between"><span class="text-[var(--paper)]/60">PIN Code</span><span>209310</span></li>
+        </ul>
+      </div>
+      <div class="w-full h-64 sm:h-80 lg:h-full min-h-[240px] border border-white/20 relative overflow-hidden">
+        <iframe
+          title="Map showing approximate location of Village Paraukh, Kanpur Dehat, Uttar Pradesh"
+          class="w-full h-full grayscale-[20%] opacity-90"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Paraukh,+Prokha+Derapur,+Kanpur+Dehat,+Uttar+Pradesh+209310&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verify -->
+  <section id="verify" class="max-w-5xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28">
+    <div class="reveal border border-[var(--brass)]/50 bg-[var(--paper-deep)] p-7 sm:p-10 rounded-sm flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+      <div>
+        <h2 class="font-display font-semibold text-xl sm:text-2xl text-[var(--navy)] mb-2">Confirm this against the official record</h2>
+        <p class="text-sm sm:text-base text-[var(--ink)]/75 max-w-md leading-relaxed">
+          Always cross-verify GSTIN details on the Government of India's official GST portal before relying on them for business decisions.
+        </p>
+      </div>
+      <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer"
+         class="shrink-0 inline-flex items-center justify-center gap-2 bg-[var(--maroon)] text-[var(--paper)] font-mono text-xs uppercase tracking-widest px-6 py-4 hover:bg-[var(--navy)] transition-colors">
+        Open GST Portal ↗
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-[rgba(27,42,74,0.15)] py-8">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-[var(--ink)]/55 uppercase tracking-widest">
+    <p>S.K. Enterprises · Proprietor Ravi Kant Shukla</p>
+    <p>GSTIN 09ENRPS2173E2ZG · Kanpur Dehat, U.P.</p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-[var(--navy)] text-[var(--paper)] font-mono text-xs uppercase tracking-widest px-5 py-3 rounded-sm z-50">
+  Registration number copied
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const barTop = document.getElementById('barTop');
+  const barMid = document.getElementById('barMid');
+  const barBot = document.getElementById('barBot');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    menuBtn.setAttribute('aria-expanded', String(menuOpen));
+    barTop.style.transform = menuOpen ? 'translateY(6px) rotate(45deg)' : '';
+    barBot.style.transform = menuOpen ? 'translateY(-6px) rotate(-45deg)' : '';
+    barMid.style.opacity = menuOpen ? '0' : '1';
+  });
+
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      barTop.style.transform = '';
+      barBot.style.transform = '';
+      barMid.style.opacity = '1';
+    });
+  });
+
+  // Copy GSTIN
+  const copyBtn = document.getElementById('copyBtn');
+  const toast = document.getElementById('toast');
+  copyBtn.addEventListener('click', async () => {
+    const text = document.getElementById('gstin').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Stamp animation on load / when certificate scrolls into view
+  const stampEl = document.getElementById('stampEl');
+  const stampIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => stampEl.classList.add('stamped'), 350);
+        stampIo.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  stampIo.observe(stampEl);
+</script>
+
+</body>
+</html>
